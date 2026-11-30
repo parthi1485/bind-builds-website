@@ -12,6 +12,7 @@ import PageScroll from '@/components/PageScroll';
 import Analytics from '@/components/Analytics';
 import LeadIntentPopup from '@/components/LeadIntentPopup';
 import { site } from '@/lib/site';
+import { emailRelay } from '@/lib/visitor-email-server';
 const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#ffffff', colorScheme: 'light' };
 export const metadata: Metadata = {
@@ -32,5 +33,5 @@ if (location.pathname === '/start-a-project' || location.pathname === '/contact'
     url.searchParams.delete('location');
     history.replaceState(history.state, '', url.pathname + url.search + url.hash);
   }
-}`}} /></head><body><PageScroll /><Motion /><PerformanceVitals /><Analytics /><LeadIntentPopup />{children}</body></html>;
+}`}} /></head><body><PageScroll /><Motion /><PerformanceVitals /><Analytics emailAlerts={Boolean(emailRelay(process.env.VISITOR_EMAIL_RELAY))} /><LeadIntentPopup />{children}</body></html>;
 }

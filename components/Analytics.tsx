@@ -5,10 +5,11 @@ import { useEffect, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
 import { captureAttribution, flushPendingEvents, trackEvent } from '@/lib/analytics';
 import { recordVisitorPage, startVisitorMonitoring, subscribeToVisitorPreference, visitorMonitoringAllowed } from '@/lib/visitor-monitoring';
+import { notifyVisitorArrival } from '@/lib/visitor-email-client';
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-3JP7ZM2MXT';
 
-export default function Analytics() {
+export default function Analytics({ emailAlerts = false }: { emailAlerts?: boolean }) {
   const pathname = usePathname();
   const monitor = useSyncExternalStore(subscribeToVisitorPreference, visitorMonitoringAllowed, () => false);
 
@@ -19,6 +20,20 @@ export default function Analytics() {
   useEffect(() => {
     if (monitor) recordVisitorPage(pathname);
   }, [monitor, pathname]);
+
+  useEffect(() => {
+    if (!emailAlerts || !monitor) return;
+    const notify = () => { void notifyVisitorArrival(); };
+    notify();
+    const retry = window.setTimeout(notify, 30000);
+    document.addEventListener('visibilitychange', notify);
+    window.addEventListener('online', notify);
+    return () => {
+      window.clearTimeout(retry);
+      document.removeEventListener('visibilitychange', notify);
+      window.removeEventListener('online', notify);
+    };
+  }, [emailAlerts, monitor, pathname]);
 
   useEffect(() => {
     const flush = () => flushPendingEvents();
