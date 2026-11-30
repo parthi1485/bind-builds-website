@@ -1,3 +1,5 @@
+import { recordVisitorAction } from './visitor-monitoring.ts';
+
 export type AnalyticsParams = Record<string, string | number | boolean | undefined>;
 
 type Attribution = {
@@ -113,6 +115,7 @@ export function attributedPageUrl() {
 
 export function trackEvent(name: string, params: AnalyticsParams = {}) {
   if (typeof window === 'undefined') return;
+  recordVisitorAction(name, params.package_name);
   const payload = { ...analyticsContext(), ...params };
   if (window.gtag) {
     if (pendingEvents.length) flushPendingEvents();

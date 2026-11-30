@@ -1,14 +1,24 @@
 'use client';
 
 import Script from 'next/script';
-import { useEffect } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
 import { captureAttribution, flushPendingEvents, trackEvent } from '@/lib/analytics';
+import { recordVisitorPage, startVisitorMonitoring, subscribeToVisitorPreference, visitorMonitoringAllowed } from '@/lib/visitor-monitoring';
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-3JP7ZM2MXT';
 
 export default function Analytics() {
   const pathname = usePathname();
+  const monitor = useSyncExternalStore(subscribeToVisitorPreference, visitorMonitoringAllowed, () => false);
+
+  useEffect(() => {
+    if (monitor) return startVisitorMonitoring();
+  }, [monitor]);
+
+  useEffect(() => {
+    if (monitor) recordVisitorPage(pathname);
+  }, [monitor, pathname]);
 
   useEffect(() => {
     const flush = () => flushPendingEvents();
