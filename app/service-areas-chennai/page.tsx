@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Page } from '@/components/Site';
 import StructuredData from '@/components/StructuredData';
 import { pageMetadata, breadcrumbSchema } from '@/lib/seo';
-import { site, whatsappUrl } from '@/lib/site';
+import { site, emailDraftUrl } from '@/lib/site';
 
 const path='/service-areas-chennai';
 const title='House Construction Service Areas in Chennai + Coimbatore';
@@ -50,7 +50,7 @@ export default function ServiceAreasChennai(){
     <span className="productEyebrow">Project fit before promises</span>
     <h2>Local knowledge helps.<br/><span>The exact site still decides.</span></h2>
     <p>Bind Builds is Chennai-based, with priority residential enquiry areas concentrated around West Chennai, Central / North-West Chennai and the OMR–ECR corridors. We also consider selected Coimbatore projects where the project size and supervision model make sense.</p>
-    <div className="guideActions"><Link className="cta primary" href="/start-a-project">Check my project fit ↗</Link><a className="productTextLink" href={whatsappUrl('Hello Bind Builds, I would like to check whether my location is within your construction service area.')} target="_blank" rel="noopener noreferrer">Ask about my locality ↗</a></div>
+    <div className="guideActions"><Link className="cta primary" href="/start-a-project">Check my project fit ↗</Link><a className="productTextLink" href={emailDraftUrl('Hello Bind Builds, I would like to check whether my location is within your construction service area.')}>Ask about my locality ↗</a></div>
    </header>
    <section className="guideSection">
     <span className="productEyebrow">Priority Chennai enquiry areas</span>

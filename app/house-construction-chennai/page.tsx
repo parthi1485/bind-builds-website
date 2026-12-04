@@ -5,7 +5,7 @@ import StructuredData from '@/components/StructuredData';
 import { money } from '@/lib/calculator';
 import { packageMetrics } from '@/lib/calculator-options';
 import { breadcrumbSchema, pageMetadata } from '@/lib/seo';
-import { packages, site, whatsappUrl } from '@/lib/site';
+import { packages, site, emailDraftUrl } from '@/lib/site';
 
 const path = '/house-construction-chennai';
 const title = 'House Construction in Chennai';
@@ -138,7 +138,7 @@ export default function ChennaiConstruction() {
           <p>Share your location, the space your family needs and the budget you have in mind.</p>
           <div className="guideActions">
             <Link className="cta primary" href="/start-a-project">Plan my home ↗</Link>
-            <a className="productTextLink" href={whatsappUrl('Hello Bind Builds, I would like to discuss architect-led house construction in Chennai.')} target="_blank" rel="noopener noreferrer">Talk on WhatsApp ↗</a>
+            <a className="productTextLink" href={emailDraftUrl('Hello Bind Builds, I would like to discuss architect-led house construction in Chennai.')}>Email the studio ↗</a>
           </div>
           <p className="guideSmall">Ramapuram, Chennai · English and Tamil · Studio discussions and site visits by appointment</p>
         </section>

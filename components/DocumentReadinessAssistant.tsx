@@ -18,7 +18,7 @@ export default function DocumentReadinessAssistant({answers,project,onChange}:Pr
    await navigator.clipboard.writeText(approvalDocumentBrief(answers));
    setCopyState('Document preparation summary copied.');
    trackEvent('approval_document_summary_copied',{groups_reviewed:summary.reviewed});
-  }catch{setCopyState('Copy unavailable. Use the site-review enquiry or WhatsApp link below.');}
+  }catch{setCopyState('Copy unavailable. Use the site-review enquiry or email link below.');}
  };
  return <section className="documentAssistant" id="document-readiness" aria-labelledby="document-assistant-title">
   <header className="documentAssistantHeader"><span className="productEyebrow">Document readiness / Preparation assistant</span>
@@ -40,6 +40,6 @@ export default function DocumentReadinessAssistant({answers,project,onChange}:Pr
   </div>
   <p className="documentAssistantProjectNote">{project==='Demolition and rebuild'?'For a rebuild, also discuss existing building approvals, demolition scope and service disconnections.':project==='Rental / multi-family home'?'For a rental or multi-family development, confirm building use, unit count and scrutiny requirements.':project==='Other development'?'For this proposal, confirm intended land use and any special clearances.':'For a new home, check plot access and the permission route for your proposed design.'}</p>
   <div className="documentAssistantCopy"><button type="button" onClick={copy}>Copy my document summary ↗</button><p role="status">{copyState}</p></div>
-  <p className="guideSmall">Your choices stay on this page until you copy them or open the enquiry or WhatsApp below. A completed checklist is not an approval, submission or verification. Your registered professional must confirm which records apply.</p>
+  <p className="guideSmall">Your choices stay on this page until you copy them or open the enquiry or email below. A completed checklist is not an approval, submission or verification. Your registered professional must confirm which records apply.</p>
  </section>;
 }

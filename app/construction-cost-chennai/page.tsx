@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Page } from '@/components/Site';
 import StructuredData from '@/components/StructuredData';
 import { pageMetadata, breadcrumbSchema } from '@/lib/seo';
-import { packages, site, whatsappUrl } from '@/lib/site';
+import { packages, site, emailDraftUrl } from '@/lib/site';
 import { money } from '@/lib/calculator';
 import PriorityAreaLinks from '@/components/PriorityAreaLinks';
 
@@ -85,7 +85,7 @@ export default function ConstructionCostChennai(){
 
    <section className="guideSection guideFaq" id="faq"><span className="productEyebrow">Construction cost FAQs</span><h2>Questions behind the number.</h2>{faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
 
-   <section className="guideClosing"><h2>Build a number you can discuss.</h2><p>Enter your plot and floor areas, select the package and add the items relevant to your project.</p><div className="guideActions"><Link className="cta primary" href="/cost-calculator">Build my estimate ↗</Link><a className="productTextLink" href={whatsappUrl('Hello Bind Builds, I would like to discuss the construction cost for my Chennai home.')} target="_blank" rel="noopener noreferrer">Discuss my budget on WhatsApp ↗</a></div></section>
+   <section className="guideClosing"><h2>Build a number you can discuss.</h2><p>Enter your plot and floor areas, select the package and add the items relevant to your project.</p><div className="guideActions"><Link className="cta primary" href="/cost-calculator">Build my estimate ↗</Link><a className="productTextLink" href={emailDraftUrl('Hello Bind Builds, I would like to discuss the construction cost for my Chennai home.')}>Email us about my budget ↗</a></div></section>
   </article>
   <StructuredData data={[breadcrumbSchema('House construction cost in Chennai',path),articleSchema,faqSchema]}/>
  </Page>;

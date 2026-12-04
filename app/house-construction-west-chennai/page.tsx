@@ -3,7 +3,7 @@ import { Page } from '@/components/Site';
 import StructuredData from '@/components/StructuredData';
 import LocalityIntentGrid from '@/components/LocalityIntentGrid';
 import { pageMetadata, breadcrumbSchema } from '@/lib/seo';
-import { site, whatsappUrl } from '@/lib/site';
+import { site, emailDraftUrl } from '@/lib/site';
 
 const path='/house-construction-west-chennai';
 const title='House Construction Company in West Chennai | Porur, Ramapuram & Valasaravakkam';
@@ -85,7 +85,7 @@ export default function WestChennai(){
     </div>
    </section>
    <section className="guideSection guideFaq"><span className="productEyebrow">West Chennai FAQs</span><h2>Before the first site meeting.</h2>{faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
-   <section className="guideClosing"><h2>Have a plot in West Chennai?</h2><p>Send the locality, plot size, road width, approximate built-up area and what your family needs from the home.</p><div className="guideActions"><Link className="cta primary" href="/start-a-project">Check project fit ↗</Link><a className="productTextLink" href={whatsappUrl('Hello Bind Builds, I have a site in West Chennai and would like to discuss house construction.')} target="_blank" rel="noopener noreferrer">WhatsApp my locality ↗</a></div></section>
+   <section className="guideClosing"><h2>Have a plot in West Chennai?</h2><p>Send the locality, plot size, road width, approximate built-up area and what your family needs from the home.</p><div className="guideActions"><Link className="cta primary" href="/start-a-project">Check project fit ↗</Link><a className="productTextLink" href={emailDraftUrl('Hello Bind Builds, I have a site in West Chennai and would like to discuss house construction.')}>Email my locality ↗</a></div></section>
   </article>
   <StructuredData data={[breadcrumbSchema('House construction company in West Chennai',path),serviceSchema,faqSchema]}/>
  </Page>;

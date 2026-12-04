@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Page } from '@/components/Site';
 import StructuredData from '@/components/StructuredData';
 import { pageMetadata, breadcrumbSchema } from '@/lib/seo';
-import { packages, site, whatsappUrl } from '@/lib/site';
+import { packages, site, emailDraftUrl } from '@/lib/site';
 import { money } from '@/lib/calculator';
 
 const path='/construction-cost-coimbatore';
@@ -76,7 +76,7 @@ export default function ConstructionCostCoimbatore(){
 
    <section className="guideSection guideFaq"><span className="productEyebrow">Coimbatore cost FAQs</span><h2>Questions behind the number.</h2>{faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
 
-   <section className="guideClosing"><h2>Have a Coimbatore site and a target budget?</h2><p>Send the plot, approximate built-up area, intended floors, family brief and budget direction. We will first tell you whether the project fits our current delivery model.</p><div className="guideActions"><Link className="cta primary" href="/start-a-project?location=Coimbatore%2C%20Tamil%20Nadu">Check my project fit ↗</Link><a className="productTextLink" href={whatsappUrl('Hello Bind Builds, I am planning a house in Coimbatore and would like to discuss the construction budget and project fit.')} target="_blank" rel="noopener noreferrer">Discuss my Coimbatore budget ↗</a></div></section>
+   <section className="guideClosing"><h2>Have a Coimbatore site and a target budget?</h2><p>Send the plot, approximate built-up area, intended floors, family brief and budget direction. We will first tell you whether the project fits our current delivery model.</p><div className="guideActions"><Link className="cta primary" href="/start-a-project?location=Coimbatore%2C%20Tamil%20Nadu">Check my project fit ↗</Link><a className="productTextLink" href={emailDraftUrl('Hello Bind Builds, I am planning a house in Coimbatore and would like to discuss the construction budget and project fit.')}>Discuss my Coimbatore budget ↗</a></div></section>
   </article>
   <StructuredData data={[breadcrumbSchema('House construction cost in Coimbatore',path),articleSchema,faqSchema]}/>
  </Page>;

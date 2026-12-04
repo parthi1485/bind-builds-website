@@ -3,7 +3,7 @@ import StructuredData from '@/components/StructuredData';
 import { Page } from '@/components/Site';
 import { breadcrumbSchema } from '@/lib/seo';
 import { money } from '@/lib/calculator';
-import { packages, site, whatsappUrl } from '@/lib/site';
+import { packages, site, emailDraftUrl } from '@/lib/site';
 
 export type LocalAreaGuideData = {
  path:string;
@@ -88,7 +88,7 @@ export default function LocalAreaGuide({data}:{data:LocalAreaGuideData}){
 
    <section className="guideSection guideFaq"><span className="productEyebrow">{data.locality} construction FAQs</span><h2>Questions before the first site meeting.</h2>{data.faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
 
-   <section className="guideClosing"><h2>Planning a home in {data.locality}?</h2><p>Share the plot location, dimensions, road width, expected floors, approximate built-up area, family requirements, budget direction and desired start date.</p><div className="guideActions"><Link className="cta primary" href={'/start-a-project?location='+encodeURIComponent(data.locality+', Chennai')}>Check my project fit ↗</Link><a className="productTextLink" href={whatsappUrl(`Hello Bind Builds, I have a site in ${data.locality}, Chennai and would like to discuss house construction.`)} target="_blank" rel="noopener noreferrer">WhatsApp my site details ↗</a></div></section>
+   <section className="guideClosing"><h2>Planning a home in {data.locality}?</h2><p>Share the plot location, dimensions, road width, expected floors, approximate built-up area, family requirements, budget direction and desired start date.</p><div className="guideActions"><Link className="cta primary" href={'/start-a-project?location='+encodeURIComponent(data.locality+', Chennai')}>Check my project fit ↗</Link><a className="productTextLink" href={emailDraftUrl(`Hello Bind Builds, I have a site in ${data.locality}, Chennai and would like to discuss house construction.`)}>Email my site details ↗</a></div></section>
   </article>
   <StructuredData data={[breadcrumbSchema('House construction in '+data.locality,data.path),serviceSchema,faqSchema]}/>
  </Page>;

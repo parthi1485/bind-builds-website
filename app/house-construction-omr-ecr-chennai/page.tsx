@@ -3,7 +3,7 @@ import { Page } from '@/components/Site';
 import StructuredData from '@/components/StructuredData';
 import LocalityIntentGrid from '@/components/LocalityIntentGrid';
 import { pageMetadata, breadcrumbSchema } from '@/lib/seo';
-import { site, whatsappUrl } from '@/lib/site';
+import { site, emailDraftUrl } from '@/lib/site';
 
 const path='/house-construction-omr-ecr-chennai';
 const title='House Construction Company in OMR & ECR Chennai';
@@ -43,7 +43,7 @@ export default function OmrEcr(){
     <article><h3>Evidence + supervision</h3><p>Understand what is completed, ongoing or design-only, and how site supervision and documentation are actually handled.</p><Link href="/project-evidence">Review project evidence →</Link></article>
    </div></section>
    <section className="guideSection guideFaq"><span className="productEyebrow">OMR + ECR FAQs</span><h2>Questions before the site visit.</h2>{faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
-   <section className="guideClosing"><h2>Planning on OMR or ECR?</h2><p>Share the exact pin, plot size, road access, approximate built-up area and whether the site is vacant, occupied or a rebuild.</p><div className="guideActions"><Link className="cta primary" href="/start-a-project">Check project fit ↗</Link><a className="productTextLink" href={whatsappUrl('Hello Bind Builds, I have a site on OMR / ECR and would like to discuss architect-led construction.')} target="_blank" rel="noopener noreferrer">Talk on WhatsApp ↗</a></div></section>
+   <section className="guideClosing"><h2>Planning on OMR or ECR?</h2><p>Share the exact pin, plot size, road access, approximate built-up area and whether the site is vacant, occupied or a rebuild.</p><div className="guideActions"><Link className="cta primary" href="/start-a-project">Check project fit ↗</Link><a className="productTextLink" href={emailDraftUrl('Hello Bind Builds, I have a site on OMR / ECR and would like to discuss architect-led construction.')}>Email the studio ↗</a></div></section>
   </article>
   <StructuredData data={[breadcrumbSchema('House construction in OMR and ECR Chennai',path),serviceSchema,faqSchema]}/>
  </Page>;

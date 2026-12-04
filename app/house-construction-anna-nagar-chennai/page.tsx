@@ -3,7 +3,7 @@ import { Page } from '@/components/Site';
 import StructuredData from '@/components/StructuredData';
 import LocalityIntentGrid from '@/components/LocalityIntentGrid';
 import { pageMetadata, breadcrumbSchema } from '@/lib/seo';
-import { site, whatsappUrl } from '@/lib/site';
+import { site, emailDraftUrl } from '@/lib/site';
 
 const path='/house-construction-anna-nagar-chennai';
 const title='House Construction Company in Anna Nagar, Padi & Koyambedu';
@@ -41,7 +41,7 @@ export default function AnnaNagar(){
     ['06','Written scope','Align drawings, brands, allowances, exclusions, payment stages and change-order rules before comparing totals.']
    ].map(([n,h,p])=><article key={n}><span>{n}</span><div><h3>{h}</h3><p>{p}</p></div></article>)}</div></section>
    <section className="guideSection guideFaq"><span className="productEyebrow">Anna Nagar + nearby FAQs</span><h2>Common questions before we begin.</h2>{faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
-   <section className="guideClosing"><h2>Have a site in Anna Nagar, Padi or Koyambedu?</h2><p>Share the address, plot dimensions, existing-building status and what you want the new home to do differently.</p><div className="guideActions"><Link className="cta primary" href="/start-a-project">Start my project brief ↗</Link><a className="productTextLink" href={whatsappUrl('Hello Bind Builds, I have a site in Anna Nagar / Padi / Koyambedu and would like to discuss construction.')} target="_blank" rel="noopener noreferrer">WhatsApp the site details ↗</a></div></section>
+   <section className="guideClosing"><h2>Have a site in Anna Nagar, Padi or Koyambedu?</h2><p>Share the address, plot dimensions, existing-building status and what you want the new home to do differently.</p><div className="guideActions"><Link className="cta primary" href="/start-a-project">Start my project brief ↗</Link><a className="productTextLink" href={emailDraftUrl('Hello Bind Builds, I have a site in Anna Nagar / Padi / Koyambedu and would like to discuss construction.')}>Email the site details ↗</a></div></section>
   </article>
   <StructuredData data={[breadcrumbSchema('House construction in Anna Nagar, Padi and Koyambedu',path),serviceSchema,faqSchema]}/>
  </Page>;

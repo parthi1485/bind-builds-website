@@ -6,7 +6,7 @@ export const metadata=pageMetadata('Architect-Led Home Construction in Chennai',
 import { Nav, Footer } from '@/components/Site';
 import { HomeHero, HomeBudget } from '@/components/HomeExperience';
 import { BuildAssurance, BrandEcosystem } from '@/components/BuildAssurance';
-import { site, whatsappUrl } from '@/lib/site';
+import { site, emailDraftUrl } from '@/lib/site';
 export default function Home(){return <><Nav/><main id="main-content" className="premiumHome"><HomeHero/><StructuredData data={[organizationSchema,localBusinessSchema,founderPersonSchema,{'@context':'https://schema.org','@type':'WebSite',name:'Bind Builds',alternateName:'Bind Builds Chennai',url:site.url,'@id':site.url+'/#website',publisher:{'@id':site.url+'/#organization'},inLanguage:'en-IN'}]}/>
 
 <section className="productSection designStatement" id="our-studio" aria-labelledby="studio-position-title">
@@ -80,6 +80,6 @@ export default function Home(){return <><Nav/><main id="main-content" className=
    <Link href="/house-construction-coimbatore"><strong>Coimbatore</strong><span>Selected residential construction projects with a project-specific supervision model</span><b aria-hidden="true">↗</b></Link>
   </div>
  </div></section>
- <section className="productSection finalInvitation"><span className="productEyebrow">Your home starts here</span><h2>Let’s think it through.<br/><span>Together.</span></h2><p>Bring your ideas. We’ll help you find the next step.</p><div className="productHeroActions"><Link href="/start-a-project" className="cta primary">Plan my home ↗</Link><a href={whatsappUrl()} className="productTextLink" target="_blank" rel="noopener noreferrer">Talk on WhatsApp ↗</a></div><small>Chennai · Selected Coimbatore projects · English or Tamil</small></section>
+ <section className="productSection finalInvitation"><span className="productEyebrow">Your home starts here</span><h2>Let’s think it through.<br/><span>Together.</span></h2><p>Bring your ideas. We’ll help you find the next step.</p><div className="productHeroActions"><Link href="/start-a-project" className="cta primary">Plan my home ↗</Link><a href={emailDraftUrl()} className="productTextLink" target="_blank" rel="noopener noreferrer">Email the studio ↗</a></div><small>Chennai · Selected Coimbatore projects · English or Tamil</small></section>
  <BrandEcosystem/>
  </main><Footer/></>;}

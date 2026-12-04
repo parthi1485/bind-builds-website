@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Page } from '@/components/Site';
 import StructuredData from '@/components/StructuredData';
 import { pageMetadata, breadcrumbSchema } from '@/lib/seo';
-import { packages, site, whatsappUrl } from '@/lib/site';
+import { packages, site, emailDraftUrl } from '@/lib/site';
 import { money } from '@/lib/calculator';
 
 const path='/individual-house-construction-chennai';
@@ -91,7 +91,7 @@ export default function IndividualHouseConstructionChennai(){
 
    <section className="guideSection guideFaq"><span className="productEyebrow">Individual house construction FAQs</span><h2>Before you appoint a builder.</h2>{faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
 
-   <section className="guideClosing"><h2>Have a plot in Chennai?</h2><p>Share the locality, plot size, approximate built-up area, intended floors, family requirements and budget direction.</p><div className="guideActions"><Link className="cta primary" href="/start-a-project">Prepare my project brief ↗</Link><a className="productTextLink" href={whatsappUrl('Hello Bind Builds, I am planning an individual house in Chennai and would like to discuss design and construction.')} target="_blank" rel="noopener noreferrer">Talk on WhatsApp ↗</a></div></section>
+   <section className="guideClosing"><h2>Have a plot in Chennai?</h2><p>Share the locality, plot size, approximate built-up area, intended floors, family requirements and budget direction.</p><div className="guideActions"><Link className="cta primary" href="/start-a-project">Prepare my project brief ↗</Link><a className="productTextLink" href={emailDraftUrl('Hello Bind Builds, I am planning an individual house in Chennai and would like to discuss design and construction.')}>Email the studio ↗</a></div></section>
   </article>
   <StructuredData data={[breadcrumbSchema('Individual house construction in Chennai',path),serviceSchema,faqSchema]}/>
  </Page>;

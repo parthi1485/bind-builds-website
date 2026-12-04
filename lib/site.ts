@@ -3,7 +3,6 @@ export const site = {
   url: 'https://www.bindbuilds.com',
   phone: '+91 80727 01454',
   telephone: '+918072701454',
-  whatsapp: '918072701454',
   email: 'bindbuilds@gmail.com',
   address: {
     streetAddress: 'No. B/28, 2nd Cross Street, Kurinji Nagar, Ramapuram',
@@ -20,8 +19,8 @@ export const site = {
   studio: 'https://www.bindarchitects.com/studio',
 };
 // Public Bind Builds contact details used across the website.
-export function whatsappUrl(message = 'Hello Bind Builds, I am planning a construction project. I would like to discuss my site, requirements and budget.') {
-  return 'https://wa.me/' + site.whatsapp + '?text=' + encodeURIComponent(message);
+export function emailDraftUrl(message = '', subject = 'Bind Builds project enquiry') {
+  return 'mailto:' + site.email + '?subject=' + encodeURIComponent(subject) + (message ? '&body=' + encodeURIComponent(message) : '');
 }
 export const packages = [
   { key: 'essential', name: 'Essential', rate: 2399, description: 'Thoughtful essentials. A clear starting point.' },

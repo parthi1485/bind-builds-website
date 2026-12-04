@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Page } from '@/components/Site';
 import StructuredData from '@/components/StructuredData';
 import { pageMetadata, breadcrumbSchema } from '@/lib/seo';
-import { packages, site, whatsappUrl } from '@/lib/site';
+import { packages, site, emailDraftUrl } from '@/lib/site';
 import { money } from '@/lib/calculator';
 import PriorityAreaLinks from '@/components/PriorityAreaLinks';
 
@@ -113,7 +113,7 @@ export default function ConstructionCompanyChennai(){
 
    <section className="guideSection guideFaq"><span className="productEyebrow">Construction company FAQs</span><h2>Questions worth asking before you appoint.</h2>{faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
 
-   <section className="guideClosing"><h2>Compare us on the details.</h2><p>Bring your plot location, approximate area, family requirements and budget. We’ll help you identify the next useful decision.</p><div className="guideActions"><Link className="cta primary" href="/start-a-project">Prepare my project brief ↗</Link><a className="productTextLink" href={whatsappUrl('Hello Bind Builds, I am comparing construction companies in Chennai and would like to discuss my project.')} target="_blank" rel="noopener noreferrer">Talk on WhatsApp ↗</a></div></section>
+   <section className="guideClosing"><h2>Compare us on the details.</h2><p>Bring your plot location, approximate area, family requirements and budget. We’ll help you identify the next useful decision.</p><div className="guideActions"><Link className="cta primary" href="/start-a-project">Prepare my project brief ↗</Link><a className="productTextLink" href={emailDraftUrl('Hello Bind Builds, I am comparing construction companies in Chennai and would like to discuss my project.')}>Email the studio ↗</a></div></section>
   </article>
   <StructuredData data={[breadcrumbSchema('Construction company in Chennai',path),serviceSchema,faqSchema]}/>
  </Page>;

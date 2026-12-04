@@ -37,7 +37,7 @@ test('worksheet provides an explicit consent-to-share and does not confuse count
  assert.match(ui,/aria-label="Illustrative area ratio"/);
  assert.match(ui,/not a permitted FSI/i);
  assert.match(ui,/plotPlanningBrief/);
- assert.match(ui,/whatsappUrl/);
+ assert.match(ui,/emailDraftUrl/);
  assert.match(ui,/new URLSearchParams/);
  assert.doesNotMatch(ui,/area:.*result\.exampleCountedAreaSqft/);
  assert.match(page,/<PlotPlanningWorksheet\/>/);

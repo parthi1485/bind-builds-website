@@ -4,7 +4,7 @@ import Link from 'next/link';
 import IntentLink from './IntentLink';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { site, whatsappUrl } from '@/lib/site';
+import { site } from '@/lib/site';
 
 const navigation = [['Packages', '/packages'], ['Design Packages', '/design-packages'], ['Calculator', '/cost-calculator'], ['Process', '/process'], ['Approvals', '/building-plan-approval-chennai'], ['Projects', '/project-evidence'], ['About', '/about'], ['FAQs', '/faq'], ['Contact', '/contact']];
 export function Nav() {
@@ -99,7 +99,7 @@ export function Footer() {
       <div><span className="footerLabel">Explore</span><nav className="footerLinks" aria-label="Footer navigation">{navigation.map(([name, href]) => href.startsWith('http') ? <a href={href} key={href} target="_blank" rel="noopener noreferrer">{name}</a> : <Link href={href} key={href}>{name}</Link>)}</nav></div>
       <div><span className="footerLabel">Areas + guides</span><nav className="footerLinks footerGuideLinks" aria-label="Construction service areas and guides">{guideLinks.map(([name,href])=>href.startsWith('http')?<a className="footerGuideLink" href={href} key={href}>{name}</a>:<Link className="footerGuideLink" href={href} key={href}>{name}</Link>)}</nav></div>
     </div>
-    <div className="footerContact"><span className="footerLabel">Contact</span><address style={{fontStyle:'normal',lineHeight:1.7}}>{site.address.streetAddress}<br/>{site.address.addressLocality} {site.address.postalCode}</address><a href={`tel:${site.telephone}`}>{site.phone}</a><a href={`mailto:${site.email}`}>{site.email}</a><a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">Chat on WhatsApp ↗</a><a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a><Link href="/review">Google review ↗</Link></div>
+    <div className="footerContact"><span className="footerLabel">Contact</span><a href={`tel:${site.telephone}`}>{site.phone}</a><a href={`mailto:${site.email}`}>{site.email}</a><address style={{fontStyle:'normal',lineHeight:1.7}}>{site.address.streetAddress}<br/>{site.address.addressLocality} {site.address.postalCode}</address><a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a><Link href="/review">Google review ↗</Link></div>
     <div className="footerBottom"><span>© {new Date().getFullYear()} Bind Builds</span><span>Plan • Build • Deliver</span><Link href="/privacy">Privacy</Link></div>
   </footer>;
 }

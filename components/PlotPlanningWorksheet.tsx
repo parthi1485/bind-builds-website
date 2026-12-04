@@ -4,7 +4,7 @@ import { DraftAction, EnquiryAction } from './BriefActions';
 import { useState } from 'react';
 import { calculatePlotPlanning, plotPlanningBrief } from '@/lib/plot-planning';
 import { approvalSources } from '@/lib/approval-guide';
-import { whatsappUrl } from '@/lib/site';
+import { emailDraftUrl } from '@/lib/site';
 import { trackEvent } from '@/lib/analytics';
 
 const format = (value: number) => value.toLocaleString('en-IN', { maximumFractionDigits: 2 });
@@ -28,7 +28,7 @@ export default function PlotPlanningWorksheet() {
       await navigator.clipboard.writeText(brief);
       setCopyStatus('Planning scenario copied. You can paste it into a conversation.');
       log('copy_scenario');
-    } catch { setCopyStatus('Copy unavailable. Use the enquiry or WhatsApp option below.'); }
+    } catch { setCopyStatus('Copy unavailable. Use the enquiry or email option below.'); }
   };
 
   return <section className="plotWorksheet guideSection" id="plot-worksheet" aria-labelledby="plotWorksheetTitle">
@@ -64,8 +64,8 @@ export default function PlotPlanningWorksheet() {
         <div className="plotWorksheetNext"><strong>What must still be verified?</strong><p>Survey boundaries · local body and planning authority · land use · road access · legally counted areas and exemptions · setbacks · height · permission route.</p><a href={approvalSources.portal} target="_blank" rel="noopener noreferrer">Check the official planning portal ↗</a></div>
       </div>
     </div>
-    <div className="plotWorksheetActions"><div><strong>Take your scenario into a useful conversation.</strong><p>We’ll help identify what needs to be checked before design or construction. Professional services require an agreed scope and fee.</p></div><div className="plotWorksheetButtons">{result?<EnquiryAction className="cta primary" query={enquiry} onClick={()=>log('enquiry')}>Discuss my site ↗</EnquiryAction>:<button className="cta primary" type="button" disabled>Discuss my site ↗</button>}{result?<DraftAction className="cta" url={whatsappUrl('Hello Bind Builds, I would like to discuss this illustrative planning scenario.\n\n'+brief)} onClick={()=>log('whatsapp_draft')}>WhatsApp scenario ↗</DraftAction>:<button className="cta" type="button" disabled>WhatsApp scenario ↗</button>}<button type="button" className="plotWorksheetCopy" disabled={!result} onClick={copy}>Copy summary <span aria-hidden="true">↗</span></button></div></div>
+    <div className="plotWorksheetActions"><div><strong>Take your scenario into a useful conversation.</strong><p>We’ll help identify what needs to be checked before design or construction. Professional services require an agreed scope and fee.</p></div><div className="plotWorksheetButtons">{result?<EnquiryAction className="cta primary" query={enquiry} onClick={()=>log('enquiry')}>Discuss my site ↗</EnquiryAction>:<button className="cta primary" type="button" disabled>Discuss my site ↗</button>}{result?<DraftAction className="cta" url={emailDraftUrl('Hello Bind Builds, I would like to discuss this illustrative planning scenario.\n\n'+brief)} onClick={()=>log('email_draft')}>Email scenario ↗</DraftAction>:<button className="cta" type="button" disabled>Email scenario ↗</button>}<button type="button" className="plotWorksheetCopy" disabled={!result} onClick={copy}>Copy summary <span aria-hidden="true">↗</span></button></div></div>
     <p className="plotWorksheetCopyStatus" role="status" aria-live="polite">{copyStatus}</p>
-    <p className="guideSmall">Figures are generated locally on this page. Only if you choose WhatsApp, copy or enquiry are your inputs used in that next step. Do not enter survey numbers, property deeds, passwords or personal ID documents here.</p>
+    <p className="guideSmall">Figures are generated locally on this page. Only if you choose email, copy or enquiry are your inputs used in that next step. Do not enter survey numbers, property deeds, passwords or personal ID documents here.</p>
   </section>;
 }
