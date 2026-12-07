@@ -27,10 +27,10 @@ export default function PackageQuickGuide({categories}:{categories:PackageCatego
  const spec=(n:string,t:PackageKey,index=0)=>categories.find(c=>c.no===n)?.[t][index]||'Refer to the complete specification below';
  return <section className="packageDecisionSection" aria-labelledby="package-decision-title">
   <div className="packageDecisionHeader"><span className="eyebrow">Choose with confidence / 01—03</span><h2 id="package-decision-title">Three clear starting points.<br/><span>One considered approach.</span></h2><p>Choose a specification, compare the key differences, then explore the full details below.</p></div>
-  {pricingStatus && <aside aria-label="Construction package pricing update" style={{borderLeft:'2px solid var(--blue)',padding:'2px 0 2px clamp(14px, 2vw, 24px)',margin:'0 0 clamp(24px, 3vw, 36px)'}}>
-   <span className="eyebrow" style={{color:'var(--blue)',fontSize:'.6875rem',marginBottom:6}}>{pricingStatus === 'active' ? '2026 PRICING' : '2027 PRICING UPDATE'}</span>
+  {pricingStatus && <aside aria-label="Construction package pricing update" className="blue" style={{padding:'clamp(16px, 2.5vw, 28px)',borderRadius:'var(--radius)',margin:'0 0 clamp(24px, 3vw, 36px)'}}>
+   <span className="eyebrow" style={{color:'#fff',fontSize:'.6875rem',marginBottom:6}}>{pricingStatus === 'active' ? '2026 PRICING' : '2027 PRICING UPDATE'}</span>
    <h3 style={{fontSize:'clamp(1.125rem, 1.8vw, 1.5rem)',fontWeight:500,letterSpacing:'-.025em',lineHeight:1.3,margin:'0 0 5px'}}>{pricingStatus === 'active' ? <>Current rates. Until <time dateTime="2026-12-31">31 December.</time></> : '2026 pricing has ended.'}</h3>
-   <p className="muted" style={{fontSize:'.875rem',lineHeight:1.55,margin:0}}>{pricingStatus === 'active' ? <>All package prices increase from <time dateTime="2027-01-01">1 January 2027.</time></> : <>Displayed rates are from 2026. <Link href="/start-a-project" style={{color:'var(--blue)'}}>Request current pricing ↗</Link></>}</p>
+   <p style={{color:'#fff',fontSize:'.875rem',lineHeight:1.55,margin:0}}>{pricingStatus === 'active' ? <>All package prices increase from <time dateTime="2027-01-01">1 January 2027.</time></> : <>Displayed rates are from 2026. <Link href="/start-a-project" style={{color:'#fff',textDecoration:'underline'}}>Request current pricing ↗</Link></>}</p>
   </aside>}
   <div className="packageDecisionGrid">{packages.map((p,index)=><button type="button" className={'packageDecisionCard'+(selected.key===p.key?' isSelected':'')} key={p.key} aria-pressed={selected.key===p.key} onClick={()=>{setTier(index);trackEvent('package_preference_preview',{package_name:p.name});}}>
    <span className="packageDecisionCardTop"><span>{p.name}</span><span aria-hidden="true">{selected.key===p.key?'✓':'↗'}</span></span>
